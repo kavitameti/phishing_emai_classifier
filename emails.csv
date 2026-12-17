@@ -1,0 +1,11 @@
+email_text,label
+"Your account has been suspended. Verify your password immediately.",phishing
+"Congratulations! You won a free prize. Click here to claim.",phishing
+"Your bank account needs urgent verification. Update your details.",phishing
+"Click this link to receive your free gift card.",phishing
+"Your meeting is scheduled for tomorrow at 10 AM.",legitimate
+"Please find the class notes attached to this email.",legitimate
+"Your college assignment submission is due on Monday.",legitimate
+"Thank you for attending today's meeting.",legitimate
+"Your library book is due next Friday.",legitimate
+"Please review the project report before submission.",legitimate

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Email Classifier</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        textarea {
+            width: 95%;
+            height: 150px;
+            padding: 12px;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #1769aa;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #104c80;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Phishing Email Classifier</h1>
+
+    <p>Enter your email message below</p>
+
+    <textarea id="email"
+        placeholder="Paste your email message here...">
+    </textarea>
+
+    <br>
+
+    <button onclick="checkEmail()">
+        Check Email
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+async function checkEmail() {
+
+    const email = document.getElementById("email").value;
+    const result = document.getElementById("result");
+
+    if (!email.trim()) {
+        result.innerText = "Please enter an email!";
+        return;
+    }
+
+    result.innerText = "Checking email...";
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            result.innerText = data.error || "Something went wrong.";
+            return;
+        }
+
+        result.innerText =
+            "Result: " + data.prediction.toUpperCase();
+
+    } catch (error) {
+        result.innerText = "Unable to connect to server.";
+    }
+}
+
+</script>
+
+</body>
+</html>
